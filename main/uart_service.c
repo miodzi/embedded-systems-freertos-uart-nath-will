@@ -88,6 +88,7 @@ void SE_UART_Start(void)
 
 
     /**rx_event.rx_event = xSemaphoreCreateBinary(); */
+    rx_channel.rx_event = xSemaphoreCreateBinary();
 
 
     rx_channel.rx_event = NULL;
@@ -108,9 +109,8 @@ void SE_UART_Start(void)
      to detect if creation has worked. 
      */
 
-
-
-    BaseType_t rx_created = pdFAIL;
+    BaseType_t rx_created = xTaskCreatePinnedToCore(Sa_UART_RxTask, "uart_rx", UART_RX_STACK_BYTES, &rx_args,
+                               UART_RX_PRIORITY, NULL, UART_RX_CORE);
     if (rx_created != pdPASS) {
         ESP_LOGE(TAG, "Could not create RX task");
         abort();
