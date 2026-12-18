@@ -80,6 +80,8 @@ void SE_UART_Start(void)
 
     /*tx_queue = xQueueCreate(TX_QUEUE_DEPTH, ... );
     rx_queue = xQueueCreate(RX_QUEUE_DEPTH, ...);*/ 
+    tx_queue = xQueueCreate(TX_QUEUE_DEPTH, sizeof(frame_t));
+    rx_queue = xQueueCreate(RX_QUEUE_DEPTH, sizeof(frame_t));
 
     tx_queue = NULL;
     rx_queue = NULL;
