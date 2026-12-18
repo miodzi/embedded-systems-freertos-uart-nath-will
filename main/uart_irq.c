@@ -53,8 +53,18 @@ esp_err_t SE_UART2_Configure(void)
         .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
         .source_clk = UART_SCLK_APB,
     };
-    uart_set_pin(UART_NUM_1, 25, 26, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
-    esp_err_t error = ESP_ERR_NOT_SUPPORTED;
+
+    esp_err_t error = uart_param_config(UART_NUM_2, &uart_config);
+    if (error != ESP_OK)
+        return error;
+
+    uart_ll_disable_intr_mask(&UART2, UART_LL_INTR_MASK);
+    uart_ll_clr_intsts_mask(&UART2, UART_LL_INTR_MASK);
+
+    error = uart_set_pin(UART_NUM_2, UART_TX_GPIO, UART_RX_GPIO, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+    if (error != ESP_OK)
+        return error;
+
     if (error != ESP_OK) {
         return error;
     }
