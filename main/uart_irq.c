@@ -62,13 +62,8 @@ esp_err_t SE_UART2_Configure(void)
     uart_ll_clr_intsts_mask(&UART2, UART_LL_INTR_MASK);
 
     error = uart_set_pin(UART_NUM_2, UART_TX_GPIO, UART_RX_GPIO, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
-    if (error != ESP_OK)
-        return error;
 
-    if (error != ESP_OK) {
-        return error;
-    }
-    return ESP_ERR_NOT_SUPPORTED;
+    return error;
 }
 
 /**

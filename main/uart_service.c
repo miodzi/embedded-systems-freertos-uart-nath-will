@@ -83,15 +83,9 @@ void SE_UART_Start(void)
     tx_queue = xQueueCreate(TX_QUEUE_DEPTH, sizeof(frame_t));
     rx_queue = xQueueCreate(RX_QUEUE_DEPTH, sizeof(frame_t));
 
-    tx_queue = NULL;
-    rx_queue = NULL;
-
-
     /**rx_event.rx_event = xSemaphoreCreateBinary(); */
     rx_channel.rx_event = xSemaphoreCreateBinary();
 
-
-    rx_channel.rx_event = NULL;
     if (!tx_queue || !rx_queue || !rx_channel.rx_event) {
         ESP_LOGE(TAG, "Could not allocate queues or RX semaphore");
         abort();
