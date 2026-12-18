@@ -45,6 +45,15 @@ esp_err_t SE_UART2_Configure(void)
      * See main/app_config.h, driver/uart.h, hal/uart_types.h,
      * soc/clk_tree_defs.h and hal/uart_ll.h.
      */
+    uart_config_t uart_config = {
+        .baud_rate = 115200,
+        .data_bits = UART_DATA_8_BITS,
+        .parity = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_APB,
+    };
+    uart_set_pin(UART_NUM_1, 25, 26, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
     esp_err_t error = ESP_ERR_NOT_SUPPORTED;
     if (error != ESP_OK) {
         return error;
