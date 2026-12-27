@@ -46,7 +46,7 @@ esp_err_t SE_UART2_Configure(void)
      * soc/clk_tree_defs.h and hal/uart_ll.h.
      */
     uart_config_t uart_config = {
-        .baud_rate = 115200,
+        .baud_rate = UART_BAUD_RATE,
         .data_bits = UART_DATA_8_BITS,
         .parity = UART_PARITY_DISABLE,
         .stop_bits = UART_STOP_BITS_1,

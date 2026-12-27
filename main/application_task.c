@@ -41,7 +41,7 @@ static void Si_Application_Client(void)
     uint16_t sequence = 1;
 
     #ifdef RTT_MEASUREMENT
-    #define RTT_MAX_SAMPLES 15
+    #define RTT_MAX_SAMPLES 150
 
     int64_t samples[RTT_MAX_SAMPLES];
     uint16_t current_sample = 0;
